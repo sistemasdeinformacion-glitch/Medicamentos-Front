@@ -1,0 +1,158 @@
+:host {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin-top: 24px;
+}
+
+// Ocupa el alto libre del panel y es lo único que se desplaza
+.results {
+  display: grid;
+  min-height: 280px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  align-content: start;
+  gap: 14px;
+  flex: 1 1 0;
+  margin-top: 14px;
+  padding-right: 10px;
+  overflow-y: auto;
+}
+
+.results:focus-visible {
+  outline: 2px solid #369268;
+  outline-offset: 2px;
+}
+
+fieldset {
+  display: flex;
+  gap: 20px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: #33423a;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+input[type='radio'] {
+  margin: 0;
+  accent-color: #237b53;
+}
+
+.search-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #33423a;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+input[type='text'] {
+  min-width: 0;
+  height: 44px;
+  flex: 1 1 200px;
+  padding: 0 14px;
+  border: 1px solid #cfd8d2;
+  border-radius: 9px;
+  background: #fff;
+  color: #1d2924;
+  font: inherit;
+}
+
+button {
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 9px;
+  background: #237b53;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+button:hover {
+  background: #1c6644;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid #369268;
+  outline-offset: 2px;
+}
+
+.message {
+  margin: 14px 0 0;
+  color: #a3402f;
+  font-size: 0.85rem;
+}
+
+.message:empty {
+  margin: 0;
+}
+
+.count {
+  margin: 20px 0 0;
+  color: #59665f;
+  font-size: 0.85rem;
+}
+
+.result {
+  padding: 20px;
+  border: 1px solid #e4e9e5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.result h3 {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+dt {
+  color: #6d7872;
+  font-size: 0.72rem;
+}
+
+dd {
+  margin: 3px 0 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  color: #237b53;
+  font-size: 1.1rem;
+  font-weight: 700;
+}

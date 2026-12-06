@@ -1,0 +1,84 @@
+<form class="search" (submit)="consultar($event, busqueda.value)">
+  <fieldset [disabled]="cargando()">
+    <legend>Buscar por</legend>
+    <label>
+      <input
+        type="radio"
+        name="criterio"
+        value="cum"
+        [checked]="criterio() === 'cum'"
+        (change)="cambiarCriterio('cum'); busqueda.value = ''"
+      />
+      CUM
+    </label>
+    <label>
+      <input
+        type="radio"
+        name="criterio"
+        value="nombre"
+        [checked]="criterio() === 'nombre'"
+        (change)="cambiarCriterio('nombre'); busqueda.value = ''"
+      />
+      Nombre
+    </label>
+  </fieldset>
+
+  <label class="search-label" for="busqueda">
+    {{ criterio() === 'cum' ? 'CUM del medicamento' : 'Nombre del medicamento' }}
+  </label>
+  <div class="search-row">
+    <input
+      #busqueda
+      id="busqueda"
+      type="text"
+      [placeholder]="criterio() === 'cum' ? 'Ej: 19911481-1' : 'Ej: Kaletra'"
+      autocomplete="off"
+      (input)="filtrarCum(busqueda)"
+    />
+    <button type="submit" [disabled]="cargando()">
+      {{ cargando() ? 'Consultando…' : 'Consultar' }}
+    </button>
+  </div>
+</form>
+
+<p class="message" role="status">{{ mensaje() }}</p>
+
+@if (medicamentos().length > 1) {
+  <p class="count" role="status">{{ medicamentos().length }} resultados</p>
+}
+
+@if (medicamentos().length) {
+  <div class="results" role="region" aria-label="Resultados" tabindex="0">
+    @for (medicamento of medicamentos(); track $index) {
+      <article class="result">
+        <h3>{{ medicamento.nombre }}</h3>
+        <dl>
+          <div>
+            <dt>CUM</dt>
+            <dd>{{ medicamento.codigo }}</dd>
+          </div>
+          <div>
+            <dt>Principio activo</dt>
+            <dd>{{ medicamento.principioActivo ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Presentación</dt>
+            <dd>{{ medicamento.presentacion ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Laboratorio</dt>
+            <dd>{{ medicamento.laboratorio ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Precio</dt>
+            <dd class="price">{{ formatoPrecio(medicamento.precio) }}</dd>
+          </div>
+          <div>
+            <dt>Precio comercial</dt>
+            <dd class="price">{{ formatoPrecio(medicamento.precioComercial) }}</dd>
+          </div>
+        </dl>
+      </article>
+    }
+  </div>
+}

@@ -1,0 +1,36 @@
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    })
+      .compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it('should render the menu and the selected section', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('nav[aria-label="Menú principal"]')).toBeTruthy();
+    expect(compiled.querySelector('h1')?.textContent).toContain('Validar precio');
+  });
+
+  it('should show "Validar precio" as the only menu option', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    const options = (fixture.nativeElement as HTMLElement).querySelectorAll('app-menu button');
+
+    expect(options.length).toBe(1);
+    expect(options[0].textContent).toContain('Validar precio');
+    expect(options[0].getAttribute('aria-current')).toBe('page');
+  });
+});

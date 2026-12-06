@@ -1,0 +1,62 @@
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 6v20M6 16h20" />
+      </svg>
+    </div>
+    <div class="brand-copy">
+      <span class="brand-name">Clínica Especialistas</span>
+      <span class="brand-caption">GESTIÓN DE MEDICAMENTOS</span>
+    </div>
+  </div>
+
+  <div class="inventory-card">
+    <span class="inventory-icon" aria-hidden="true">
+      <svg viewBox="0 0 20 20" fill="none">
+        <path d="m10 2.5 7 3.8v7.4l-7 3.8-7-3.8V6.3l7-3.8Z" />
+        <path d="m3.3 6.5 6.7 3.7 6.7-3.7M10 10.2v7" />
+      </svg>
+    </span>
+    <span class="inventory-copy">
+      <span class="inventory-title">Mi inventario</span>
+      <span class="inventory-subtitle">Panel de control</span>
+    </span>
+    <span class="inventory-indicator" aria-label="Activo"></span>
+  </div>
+
+  <nav class="menu-nav" aria-label="Menú principal">
+    <p class="group-label">GENERAL</p>
+    <div class="menu-group">
+      @for (item of items; track item) {
+        <button
+          class="menu-item"
+          [class.active]="activeSection() === item"
+          [attr.aria-current]="activeSection() === item ? 'page' : null"
+          type="button"
+          (click)="selectSection(item)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m10.5 20.5 10-10a5.657 5.657 0 0 0-8-8l-10 10a5.657 5.657 0 0 0 8 8Z" />
+            <path d="m8.5 8.5 7 7" />
+          </svg>
+          <span>{{ item }}</span>
+          @if (activeSection() === item) {
+            <span class="active-marker" aria-hidden="true"></span>
+          }
+        </button>
+      }
+    </div>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="profile">
+      <div class="avatar" aria-hidden="true">SC</div>
+      <div class="profile-copy">
+        <span class="profile-name">Santiago Castro</span>
+        <span class="profile-role">Administrador</span>
+      </div>
+      <span class="profile-menu" aria-hidden="true">•••</span>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,27 @@
+<div class="app-shell">
+  <app-menu (sectionSelected)="selectSection($event)" />
+
+  <main class="workspace">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">ESPACIO DE TRABAJO</p>
+        <h1>{{ activeSection() }}</h1>
+      </div>
+      <div class="workspace-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Inventario al día</span>
+      </div>
+    </header>
+
+    <section class="welcome-panel" aria-labelledby="welcome-title">
+      <div class="welcome-content">
+        <p class="eyebrow">CLÍNICA ESPECIALISTAS <span>/</span> {{ activeSection() }}</p>
+        <h2 id="welcome-title">Compara el precio de un medicamento.</h2>
+        <p class="welcome-description">
+          Contrasta el precio publicado por el Ministerio con el registrado en Hosvital.
+        </p>
+        <app-validar-precio />
+      </div>
+    </section>
+  </main>
+</div>
