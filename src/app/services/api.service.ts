@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Medicamento } from './medicamento';
+import { FiltrosRegistroInvima, RegistroInvima } from './registro-invima';
 
 type QueryParams = Record<string, string | number | boolean>;
 
@@ -19,6 +20,16 @@ export class ApiService {
   // Busca por nombre o principio activo
   getMedicamentosPorNombre(nombre: string): Observable<Medicamento[]> {
     return this.get<Medicamento[]>(`/medicamentos/nombre/${encodeURIComponent(nombre)}`);
+  }
+
+  // Ej: { producto: 'CEFTRIAXONA 1G INYECTABLE' } o { expediente: '208231', consecutivocum: '2' }
+  getRegistrosInvima(filtros: FiltrosRegistroInvima): Observable<RegistroInvima[]> {
+    const query: QueryParams = {};
+    for (const [campo, valor] of Object.entries(filtros)) {
+      const texto = valor?.trim();
+      if (texto) query[campo] = texto;
+    }
+    return this.get<RegistroInvima[]>('/registros-invima', query);
   }
 
   get<T>(path: string, query: QueryParams = {}): Observable<T> {

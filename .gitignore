@@ -1,0 +1,13 @@
+# Dependencias y salidas de build
+/node_modules
+/dist
+/.angular/cache
+/.angular
+
+# Editores y sistema
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.log

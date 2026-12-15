@@ -23,14 +23,27 @@ describe('App', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain('Validar precio');
   });
 
-  it('should show "Validar precio" as the only menu option', async () => {
+  it('should show "Validar precio" (active) and "Registros INVIMA" in the menu', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
 
     const options = (fixture.nativeElement as HTMLElement).querySelectorAll('app-menu button');
 
-    expect(options.length).toBe(1);
+    expect(options.length).toBe(2);
     expect(options[0].textContent).toContain('Validar precio');
     expect(options[0].getAttribute('aria-current')).toBe('page');
+    expect(options[1].textContent).toContain('Registros INVIMA');
+  });
+
+  it('should show the INVIMA search when that section is selected', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+
+    element.querySelectorAll<HTMLButtonElement>('app-menu button')[1].click();
+    await fixture.whenStable();
+
+    expect(element.querySelector('app-registros-invima')).not.toBeNull();
+    expect(element.querySelector('app-validar-precio')).toBeNull();
   });
 });

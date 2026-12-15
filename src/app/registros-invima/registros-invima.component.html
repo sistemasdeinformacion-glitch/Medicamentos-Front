@@ -1,0 +1,108 @@
+<form class="search" (submit)="consultar($event, busqueda.value)">
+  <fieldset [disabled]="cargando()">
+    <legend>Buscar por</legend>
+    <label>
+      <input
+        type="radio"
+        name="criterio-invima"
+        value="cum"
+        [checked]="criterio() === 'cum'"
+        (change)="cambiarCriterio('cum'); busqueda.value = ''"
+      />
+      CUM
+    </label>
+    <label>
+      <input
+        type="radio"
+        name="criterio-invima"
+        value="producto"
+        [checked]="criterio() === 'producto'"
+        (change)="cambiarCriterio('producto'); busqueda.value = ''"
+      />
+      Producto
+    </label>
+  </fieldset>
+
+  <label class="search-label" for="busqueda-invima">
+    {{ criterio() === 'cum' ? 'CUM (expediente, consecutivo opcional)' : 'Nombre del producto' }}
+  </label>
+  <div class="search-row">
+    <input
+      #busqueda
+      id="busqueda-invima"
+      type="text"
+      [placeholder]="criterio() === 'cum' ? 'Ej: 208231 o 208231-2' : 'Ej: CEFTRIAXONA 1G INYECTABLE'"
+      autocomplete="off"
+      (input)="filtrarCum(busqueda)"
+    />
+    <button type="submit" [disabled]="cargando()">
+      {{ cargando() ? 'Consultando…' : 'Consultar' }}
+    </button>
+  </div>
+</form>
+
+<p class="message" role="status">{{ mensaje() }}</p>
+
+@if (registros().length > 1) {
+  <p class="count" role="status">{{ registros().length }} resultados</p>
+}
+
+@if (registros().length) {
+  <div class="results" role="region" aria-label="Resultados" tabindex="0">
+    @for (registro of registros(); track $index) {
+      <article class="result">
+        <h3>{{ registro.producto ?? '—' }}</h3>
+        <dl>
+          <div>
+            <dt>CUM</dt>
+            <dd>{{ registro.expedientecum ?? registro.expediente }}-{{ registro.consecutivocum }}</dd>
+          </div>
+          <div>
+            <dt>Registro sanitario</dt>
+            <dd>{{ registro.registrosanitario ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Estado del registro</dt>
+            <dd>{{ registro.estadoregistro ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Estado del CUM</dt>
+            <dd>{{ registro.estadocum ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Vencimiento</dt>
+            <dd>{{ registro.fechavencimiento ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Titular</dt>
+            <dd>{{ registro.titular ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Principio activo</dt>
+            <dd>{{ registro.principioactivo ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Concentración</dt>
+            <dd>{{ registro.cantidad ?? '' }} {{ registro.unidadmedida ?? '' }}</dd>
+          </div>
+          <div>
+            <dt>Forma farmacéutica</dt>
+            <dd>{{ registro.formafarmaceutica ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Vía de administración</dt>
+            <dd>{{ registro.viaadministracion ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Presentación comercial</dt>
+            <dd>{{ registro.descripcioncomercial ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>ATC</dt>
+            <dd>{{ registro.atc ?? '—' }} {{ registro.descripcionatc ?? '' }}</dd>
+          </div>
+        </dl>
+      </article>
+    }
+  </div>
+}
